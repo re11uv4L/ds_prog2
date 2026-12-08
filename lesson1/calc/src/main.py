@@ -1,22 +1,84 @@
+from dataclasses import field
+
 import flet as ft
 
 
 def main(page: ft.Page):
-    counter = ft.Text("0", size=50, data=0)
+    page.title = "Appleの電卓のパクリ"
 
-    def increment_click(e: ft.Event[ft.FloatingActionButton]):
-        counter.data += 1
-        counter.value = str(counter.data)
+    result = ft.Text(value="0", size=20, color=ft.Colors.WHITE)
 
-    page.floating_action_button = ft.FloatingActionButton(
-        icon=ft.Icons.ADD, key="increment", on_click=increment_click
-    )
+    @ft.control
+    class CalcButton(ft.Button):
+        expand: int = field(default_factory=lambda: 1)
+
+    @ft.control
+    class DigitButton(CalcButton):
+        bgcolor: ft.Colors = ft.Colors.WHITE_24
+        color: ft.Colors = ft.Colors.WHITE
+
+    @ft.control
+    class ActionButton(CalcButton):
+        bgcolor: ft.Colors = ft.Colors.ORANGE
+        color: ft.Colors = ft.Colors.WHITE
+
+    @ft.control
+    class ExtraActionButton(CalcButton):
+        bgcolor: ft.Colors = ft.Colors.BLUE_GREY_100
+        color: ft.Colors = ft.Colors.BLACK
+
     page.add(
-        ft.SafeArea(
-            expand=True,
-            content=ft.Container(
-                content=counter,
-                alignment=ft.Alignment.CENTER,
+        ft.Container(
+            width=350,
+            bgcolor=ft.Colors.BLACK,
+            border_radius=ft.BorderRadius.all(20),
+            padding=20,
+            content=ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[result],
+                        alignment=ft.MainAxisAlignment.END,
+                    ),
+                    ft.Row(
+                        controls=[
+                            ExtraActionButton(content="AC"),
+                            ExtraActionButton(content="+/-"),
+                            ExtraActionButton(content="%"),
+                            ActionButton(content="/"),
+                        ]
+                    ),
+                    ft.Row(
+                        controls=[
+                            DigitButton(content="7"),
+                            DigitButton(content="8"),
+                            DigitButton(content="9"),
+                            ActionButton(content="*"),
+                        ]
+                    ),
+                    ft.Row(
+                        controls=[
+                            DigitButton(content="4"),
+                            DigitButton(content="5"),
+                            DigitButton(content="6"),
+                            ActionButton(content="-"),
+                        ]
+                    ),
+                    ft.Row(
+                        controls=[
+                            DigitButton(content="1"),
+                            DigitButton(content="2"),
+                            DigitButton(content="3"),
+                            ActionButton(content="+"),
+                        ]
+                    ),
+                    ft.Row(
+                        controls=[
+                            DigitButton(content="0", expand=2),
+                            DigitButton(content="."),
+                            ActionButton(content="="),
+                        ]
+                    ),
+                ]
             ),
         )
     )
